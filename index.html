@@ -21,6 +21,8 @@
 <script src="./support.js"></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>window.GN_MEDICION = { metaPixel: '', google: '', privacidad: '/privacidad', color: '#5E3691' };</script>
+<script defer src="/js/consentimiento.js"></script>
 </head>
 <body>
 <x-dc>
@@ -1402,6 +1404,7 @@
       <span onClick="{{ abrirWhatsapp }}" role="link" tabindex="0" style="cursor:pointer;color:var(--morado-600)">+56 9 5941 6185 · WhatsApp</span><span onClick="{{ abrirInstagram }}" role="link" tabindex="0" style="cursor:pointer;color:var(--morado-600)">@cookie.co_cl · Instagram</span><span>Retiro · La Florida, Santiago</span>
     </div>
     <span onClick="{{ irPoliticas }}" role="button" tabindex="0" style="font-size:14px;font-weight:600;color:var(--morado-600);cursor:pointer">Políticas de compra y términos →</span>
+    <a href="/privacidad" style="font-size:14px;font-weight:600;color:var(--morado-600)">Privacidad y cookies →</a>
   </div>
 </main>
 </sc-if>
@@ -2457,6 +2460,7 @@ class Component extends DCLogic {
   };
   enviarWhatsapp = () => {
     const n = this.D ? this.D.CONFIG.whatsapp : '';
+    if (window.gnAnuncio) window.gnAnuncio('Lead');
     window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(this.mensajeWhatsapp()), '_blank');
   };
   irTortas = () => this.ir('tortas');
