@@ -301,10 +301,16 @@ export const CLP = n => '$' + Number(n).toLocaleString('es-CL');
 
 /* Resumen de las Políticas de compra y términos (sept. 2026).
    Documento completo: 28 secciones. Aquí el extracto que la web debe mostrar.
-   Campos [COMPLETAR] del PDF: RUT, domicilio legal, correo y horario de atención. */
+   «vendedor»: datos que se muestran en «Identificación del vendedor». Los vacíos no aparecen en la web. */
 export const POLITICAS = {
   actualizado: 'Septiembre de 2026',
-  pendientes: ['RUT', 'Domicilio legal', 'Correo electrónico', 'Horario de atención'],
+  vendedor: {
+    titular: '',   // nombre de la persona o razón social que emite las boletas, igual que en el SII
+    rut: '',       // RUT del titular, p. ej. '12.345.678-9'
+    domicilio: '', // solo la comuna si no atienden en un local, p. ej. 'La Florida, Región Metropolitana'
+    correo: '',
+    horario: '',   // p. ej. 'Lunes a sábado, 10:00 a 19:00 (WhatsApp)'
+  },
   secciones: [
     { t: 'Anticipación mínima', c: 'Todos los pedidos requieren un mínimo de 48 horas de anticipación respecto de la fecha de entrega o retiro, porque elaboramos de forma artesanal y bajo pedido. Puedes pedir con semanas de anticipación, sujeto a disponibilidad de agenda y capacidad de producción.' },
     { t: 'Confirmación del pedido', c: 'El pedido queda confirmado cuando se completa el proceso de compra y el pago, y recibes nuestra confirmación. Revisa antes de finalizar: productos, sabores, cantidades, fecha, dirección, teléfono y observaciones.' },

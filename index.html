@@ -1558,7 +1558,9 @@
     <span style="font:600 11px/1.2 var(--font-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)">Identificación del vendedor</span>
     <span style="font-size:14px;line-height:1.65;color:var(--text-body)">Cookie Co · Elaboración y venta de productos de pastelería · Santiago, Región Metropolitana, Chile.</span>
     <span style="font-family:var(--font-mono);font-size:13px;color:var(--ink-800)"><span onClick="{{ abrirWhatsapp }}" role="link" tabindex="0" style="cursor:pointer;color:var(--morado-600)">+56 9 5941 6185</span> · <span onClick="{{ abrirInstagram }}" role="link" tabindex="0" style="cursor:pointer;color:var(--morado-600)">@cookie.co_cl</span></span>
-    <span style="font-size:13px;line-height:1.6;color:var(--ambar-500)">POR COMPLETAR antes de publicar: RUT, domicilio legal, correo electrónico y horario de atención.</span>
+    <sc-for list="{{ polVendedor }}" as="d" hint-placeholder-count="4">
+      <span style="font-size:14px;line-height:1.6;color:var(--text-body)"><b style="font-weight:600;color:var(--ink-900)">{{ d.k }}:</b> {{ d.v }}</span>
+    </sc-for>
     <x-import component-from-global-scope="CookieCoDesignSystem_9ccd72.Button" variant="secondary" onClick="{{ abrirWhatsapp }}" hint-size="210px,44px">Consultar por WhatsApp</x-import>
   </div>
 </main>
@@ -1878,7 +1880,7 @@ class Component extends DCLogic {
   conOverrides(D) {
     const cs = this.leer('cookieco.admin.cookies', null), cj = this.leer('cookieco.admin.cajas', null);
     const todas = (Array.isArray(cs) ? cs : D.COOKIES).filter(c => c.slug !== 'dieciochera');
-    return Object.assign({}, D, { TODAS: todas, COOKIES: todas.filter(c => !c.oculto), CAJAS: Array.isArray(cj) ? cj : D.CAJAS });
+    return Object.assign({}, D, { TODAS: todas, COOKIES: todas.filter(c => !c.oculto && c.foto), /* sin foto no se muestra en la web pública */ CAJAS: Array.isArray(cj) ? cj : D.CAJAS });
   }
 
   /* ---------- Club: RUT y socios ---------- */
@@ -2865,6 +2867,9 @@ class Component extends DCLogic {
       };
     };
     v.polActualizado = D.POLITICAS.actualizado;
+    /* Identificación del vendedor: solo se muestran los datos completados en data/catalogo.js → POLITICAS.vendedor */
+    const V = D.POLITICAS.vendedor || {};
+    v.polVendedor = [['Titular', V.titular], ['RUT', V.rut], ['Domicilio', V.domicilio], ['Correo', V.correo], ['Horario de atención', V.horario]].filter(x => x[1]).map(x => ({ k: x[0], v: x[1] }));
     v.polSecciones = D.POLITICAS.secciones.map((x, i) => ({ n: String(i + 1).padStart(2, '0'), t: x.t, c: x.c }));
     v.faqHome = D.FAQ.slice(0, 4).map(faqItem);
     v.faqTodo = D.FAQ.map(faqItem);
