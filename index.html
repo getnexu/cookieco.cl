@@ -31,9 +31,7 @@
 <link rel="stylesheet" href="_ds/cookie-co-design-system-9ccd7293-20be-41ca-b439-c2be4e900869/styles.css">
 <script src="_ds/cookie-co-design-system-9ccd7293-20be-41ca-b439-c2be4e900869/_ds_bundle.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.js"></script>
-<script src="data/supabase-config.js"></script>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#5E3691"/><text x="50" y="64" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#FDFAF5">C.</text></svg></template>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">
   import * as D from "./data/catalogo.js";
   window.COOKIECO_DATA = D;
@@ -315,7 +313,7 @@
         <sc-if value="{{ sinResenas }}" hint-placeholder-val="{{ true }}">
           <div style="padding:36px 24px;border-radius:22px;background:var(--crema-100);border:1px solid var(--border-subtle);display:grid;gap:8px">
             <span style="font:400 22px/1.2 var(--font-display);color:var(--ink-900)">Todavía no hay comentarios.</span>
-            <span style="font-size:14px;line-height:1.6;color:var(--text-muted);max-width:40ch">Sé la primera persona en contar cómo te fue. Publicamos los comentarios tal como los escribes.</span>
+            <span style="font-size:14px;line-height:1.6;color:var(--text-muted);max-width:40ch">Pronto vas a ver aquí lo que dicen nuestras clientas.</span>
           </div>
         </sc-if>
         <div style="display:flex;flex-direction:column-reverse;gap:16px">
@@ -337,30 +335,13 @@
         </sc-for>
         </div>
       </div>
+      <sc-if value="{{ hayGoogleResenas }}" hint-placeholder-val="{{ false }}">
       <div style="padding:clamp(20px,4vw,28px);border-radius:32px;background:var(--grad-vitrina);border:1px solid var(--border-subtle);display:grid;gap:14px;box-shadow:var(--shadow-sm)">
-        <span style="font:400 22px/1.2 var(--font-display);color:var(--ink-900)">Deja tu calificación</span>
-        <div style="display:grid;gap:6px">
-          <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)">Tu puntuación</span>
-          <div role="group" aria-label="Puntuación de 1 a 5 estrellas" style="display:flex;flex-wrap:wrap;gap:8px;padding-bottom:4px">
-            <sc-for list="{{ estrellasInput }}" as="e" hint-placeholder-count="5">
-              <button onClick="{{ e.set }}" aria-label="{{ e.label }}" aria-pressed="{{ e.on }}" style="{{ e.style }}" style-hover="{{ e.hover }}" style-active="transform:translateY(3px) scale(.94)">{{ e.glifo }}</button>
-            </sc-for>
-          </div>
-          <sc-if value="{{ resenaErr.estrellas }}" hint-placeholder-val="{{ false }}">
-            <span style="font-size:13px;color:var(--status-danger)">{{ resenaErr.estrellas }}</span>
-          </sc-if>
-        </div>
-        <x-import component-from-global-scope="CookieCoDesignSystem_9ccd72.Input" label="Tu nombre" value="{{ resenaNombre }}" onChange="{{ onResenaNombre }}" error="{{ resenaErr.nombre }}" hint-size="100%,72px"></x-import>
-        <label style="display:grid;gap:8px">
-          <span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)">Tu comentario</span>
-          <textarea value="{{ resenaTexto }}" onChange="{{ onResenaTexto }}" rows="4" maxlength="400" placeholder="Qué pediste, cómo llegó y qué te pareció." style="width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--border-default);background:var(--surface-card);box-shadow:inset 0 1px 3px rgba(30,20,12,.1);font:400 15px/1.5 var(--font-sans);color:var(--text-body);resize:vertical"></textarea>
-          <sc-if value="{{ resenaErr.texto }}" hint-placeholder-val="{{ false }}">
-            <span style="font-size:13px;color:var(--status-danger)">{{ resenaErr.texto }}</span>
-          </sc-if>
-        </label>
-        <x-import component-from-global-scope="CookieCoDesignSystem_9ccd72.Button" fullWidth="{{ true }}" onClick="{{ enviarResena }}" hint-size="100%,44px">Publicar comentario</x-import>
-        <span style="font-size:12px;line-height:1.5;color:var(--text-faint)">Tu comentario aparece al instante en esta sección.</span>
+        <span style="font:400 22px/1.2 var(--font-display);color:var(--ink-900)">¿Ya probaste nuestras cookies?</span>
+        <span style="font-size:15px;line-height:1.6;color:var(--text-body);max-width:40ch">Cuéntanos cómo te fue en Google. Tu reseña ayuda a que más personas nos encuentren.</span>
+        <x-import component-from-global-scope="CookieCoDesignSystem_9ccd72.Button" fullWidth="{{ true }}" onClick="{{ abrirGoogleResenas }}" hint-size="100%,44px">Dejar mi reseña en Google</x-import>
       </div>
+      </sc-if>
     </div>
   </section>
 
@@ -1599,6 +1580,21 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:430,&quot;height&quot;:932},&quot;campanaSeptiembre&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Campaña&quot;},&quot;promoActiva&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Promoción&quot;},&quot;promoTexto&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Pedidos para el fin de semana hasta el jueves 18:00&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Promoción&quot;},&quot;mostrarTamanosGrandes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Crear mi Box&quot;}}">
 class Component extends DCLogic {
+  /* Reseñas fijas de la web (copiadas el 28 dic 2026 de la base de datos que se usaba antes).
+     Para agregar una, súmala arriba de la lista, con el mismo formato. */
+  RESENAS_FIJAS = [
+    { id: "f9", nombre: "Valentina", estrellas: 5, texto: "Las mejores galletas que he probado en mi vidaaaa😍😍😍", fecha: "3 de diciembre de 2026" },
+    { id: "f8", nombre: "Patricia", estrellas: 5, texto: "Galleta de cheescake frutos rojos es demasiado rica, para disfrutar con un café como postre, buen tamaño y el sabor muy equilibrado. Recomendada 100%", fecha: "11 de noviembre de 2026" },
+    { id: "f7", nombre: "Alejandra Farías", estrellas: 5, texto: "Hoy probé mi galletita rellena con crema de pistacho.\nRiquísima!!!  10 / 10\n100% recomendables … volveré por más 😋😋🥰🥰", fecha: "30 de octubre de 2026" },
+    { id: "f6", nombre: "Isabella", estrellas: 5, texto: "La galleta lemón  pie es muy rica 🤑 🤤👏🏻👏🏻👏🏻👏🏻👏🏻👏🏻😘😘 diez de diez  🔟 bravo bravo 👏🏻👏🏻", fecha: "17 de octubre de 2026" },
+    { id: "f5", nombre: "Luisa", estrellas: 5, texto: "Son 10/10 pruébenlas 👌🏻", fecha: "13 de octubre de 2026" },
+    { id: "f4", nombre: "Bryan", estrellas: 5, texto: "Mi favorita es la línea equilibrio 🏅🏅", fecha: "13 de octubre de 2026" },
+    { id: "f3", nombre: "Andre", estrellas: 5, texto: "Las amo, mi favorita la de pie de maracuyá", fecha: "13 de octubre de 2026" },
+    { id: "f2", nombre: "Mari", estrellas: 5, texto: "Una cajita de 6 y son deliciosas 🥹", fecha: "13 de octubre de 2026" }
+  ];
+  /* Enlace para dejar reseña en Google. Vacío = la tarjeta de Google no aparece.
+     Cuando Google active la ficha, pega aquí el enlace "Pedir reseñas" del Perfil de Negocio. */
+  GOOGLE_RESENAS_URL = '';
   state = {
     ready: false,
     ruta: 'home', slug: null, rutaAnterior: 'catalogo',
@@ -1617,7 +1613,7 @@ class Component extends DCLogic {
     err: {}, enviando: false, pedido: null,
     login: { nombre: '', email: '', cumple: '' }, loginErr: {},
     faq: {},
-    resenas: [], nuevaResena: { nombre: '', estrellas: 0, texto: '' }, resenaErr: {}, resenaEnviada: false,
+    resenas: this.RESENAS_FIJAS.slice(), nuevaResena: { nombre: '', estrellas: 0, texto: '' }, resenaErr: {}, resenaEnviada: false,
     torta: { porciones: '', sabor: '', cubierta: '', extra: 'Sin detalle adicional', ref: null, fecha: '', escrito: '', nombre: '' }, tortaErr: {}, tortaVista: null, tortaZoom: false,
     toast: null,
   };
@@ -1628,7 +1624,6 @@ class Component extends DCLogic {
     this.restaurar();
     this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.onStorage = e => {
-      if (e.key === 'cookieco.resenas') return this.setState({ resenas: this.leer(this.K.res, []) });
       if (e.key && !/^cookieco\.(admin|club)/.test(e.key)) return;
       if (this.D0) this.D = this.conOverrides(this.D0);
       this.forceUpdate();
@@ -1666,64 +1661,11 @@ class Component extends DCLogic {
     this.observar();
     this.fallbackReveal = setTimeout(() => this.revelarTodo(), 1400);
     this.motor3D();
-    this.conectarResenas();
   }
-  /* ---------- Fase 2 · reseñas compartidas (Supabase) ---------- */
-  sbCliente() {
-    const c = window.COOKIECO_SUPABASE;
-    if (!c || !c.url || !c.anonKey || !window.supabase) return null;
-    if (!this.sb) this.sb = window.supabase.createClient(c.url, c.anonKey);
-    return this.sb;
-  }
-  sbAResena(x) {
-    return { id: 'sb' + x.id, nombre: x.nombre, estrellas: x.estrellas, texto: x.texto,
-      fecha: new Date(x.created_at).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }) };
-  }
-  conectarResenas = (intento) => {
-    const sb = this.sbCliente();
-    if (!sb) { if ((intento || 0) < 10 && window.COOKIECO_SUPABASE && window.COOKIECO_SUPABASE.url) setTimeout(() => this.conectarResenas((intento || 0) + 1), 500); return; }
-    if (this.sbCanal) return;
-    sb.from('resenas').select('id,nombre,estrellas,texto,created_at').order('created_at', { ascending: false }).limit(60)
-      .then(({ data, error }) => { if (!error && data) this.setState({ resenas: data.map(x => this.sbAResena(x)), sbOnline: true }); });
-    this.sbCanal = sb.channel('resenas-web')
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'resenas' }, p => {
-        const it = this.sbAResena(p.new);
-        if (this.state.resenas.some(r => r.id === it.id)) return;
-        const pend = this.state.resenas.findIndex(r => r.pendiente && r.nombre === it.nombre && r.texto === it.texto);
-        const base = pend >= 0 ? this.state.resenas.filter((_, k) => k !== pend) : this.state.resenas;
-        this.setState({ resenas: [it].concat(base), ultimaResena: pend >= 0 ? it.id : this.state.ultimaResena });
-      })
-      .subscribe();
-  };
   setResena = (k, v) => {
     const n = Object.assign({}, this.state.nuevaResena); n[k] = v;
     const e = Object.assign({}, this.state.resenaErr); delete e[k];
     this.setState({ nuevaResena: n, resenaErr: e });
-  };
-  enviarResena = () => {
-    const r = this.state.nuevaResena, e = {};
-    if (r.nombre.trim().length < 2) e.nombre = 'Escribe tu nombre.';
-    if (!r.estrellas) e.estrellas = 'Elige cuántas estrellas.';
-    if (r.texto.trim().length < 10) e.texto = 'Cuéntanos un poco más.';
-    if (Object.keys(e).length) { this.setState({ resenaErr: e }); return this.avisar('Revisa los campos marcados.'); }
-    const item = {
-      id: 'r' + Date.now(), nombre: r.nombre.trim(), estrellas: r.estrellas, texto: r.texto.trim(),
-      fecha: new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }),
-    };
-    const sb = this.sbCliente();
-    if (sb) {
-      item.pendiente = true;
-      sb.from('resenas').insert({ nombre: item.nombre, estrellas: item.estrellas, texto: item.texto })
-        .then(({ error }) => {
-          if (!error) return;
-          this.setState({ resenas: this.state.resenas.filter(x => x.id !== item.id) });
-          this.avisar('No pudimos publicar tu comentario. Inténtalo de nuevo.');
-        });
-    }
-    const resenas = [item].concat(this.state.resenas);
-    if (!sb) this.guardar(this.K.res, resenas);
-    this.setState({ resenas, ultimaResena: item.id, nuevaResena: { nombre: '', estrellas: 0, texto: '' }, resenaErr: {}, resenaEnviada: true });
-    this.avisar('Gracias por tu comentario.');
   };
 
   /* Campaña Dieciochera: vigente hasta el 30 de septiembre de 2026 inclusive */
@@ -2129,7 +2071,6 @@ class Component extends DCLogic {
     const patch = {
       cart, favs: this.leer(this.K.favs, []), pedidos: this.leer(this.K.ped, []),
       sesion: this.leer(this.K.ses, null), box: this.leer(this.K.box, { size: null, items: {} }),
-      resenas: this.leer(this.K.res, []),
     };
     const r = this.leer(this.K.reg, null);
     if (r) { patch.regalo = !!r.regalo; patch.dedicatoria = r.dedicatoria || ''; }
@@ -2826,7 +2767,8 @@ class Component extends DCLogic {
     v.tortaAnterior = e => this.moverTorta(e, -1); v.tortaSiguiente = e => this.moverTorta(e, 1); v.elegirReferencia = this.elegirReferencia;
     v.onTortaEscrito = e => this.setTorta('escrito', e.target.value);
     v.onTortaNombre = e => this.setTorta('nombre', e.target.value);
-    v.enviarResena = this.enviarResena;
+    v.hayGoogleResenas = !!this.GOOGLE_RESENAS_URL;
+    v.abrirGoogleResenas = () => window.open(this.GOOGLE_RESENAS_URL, '_blank', 'noopener');
     v.estrellasInput = [1, 2, 3, 4, 5].map(n => ({
       label: n + (n === 1 ? ' estrella' : ' estrellas'),
       glifo: n <= nr.estrellas ? '★' : '☆', on: n <= nr.estrellas ? 'true' : 'false',

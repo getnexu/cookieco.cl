@@ -11,7 +11,8 @@ Copia exacta de lo publicado el 11 de noviembre de 2026: páginas, catálogo, si
 | `admin.html` | Panel para editar el catálogo |
 | `support.js` | Motor de las plantillas `{{ }}` de las páginas |
 | `data/catalogo.js` | Sabores, precios y fotos |
-| `data/supabase-config.js` | Conexión a Supabase (solo la clave pública, pensada para ir en el navegador) |
+
+Las reseñas que se muestran están fijas en `index.html` (`RESENAS_FIJAS`), y el enlace para dejar reseña en Google va en `GOOGLE_RESENAS_URL` (vacío = no se muestra).
 | `_ds/…` | Sistema de diseño de Cookie Co (colores, tipografías, componentes) |
 | `assets/` | Sello de la marca, íconos y fotos de las cookies |
 
