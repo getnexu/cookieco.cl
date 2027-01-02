@@ -1,5 +1,5 @@
 /* Decoración de fiestas — Cookie Co · hecho por GetNexus (getnexus.cl)
-   Se activa sola del 1 de diciembre al 6 de enero (hora de Santiago) y desaparece sola después.
+   Se activa sola del 1 al 31 de diciembre (hora de Santiago) y desaparece sola después.
    Para revisarla fuera de fecha: ?navidad=1  ·  para ocultarla: ?navidad=0
    Todo es decorativo: no recibe clics (pointer-events:none) y no tapa textos ni botones.
    La web se arma con React, así que la decoración se vuelve a poner sola si una sección se redibuja. */
@@ -8,7 +8,7 @@
   var q = (location.search.match(/[?&]navidad=([01])/) || [])[1];
   var hoy = new Date().toLocaleDateString("en-CA", { timeZone: "America/Santiago" }).split("-");
   var mes = +hoy[1], dia = +hoy[2];
-  var temporada = mes === 12 || (mes === 1 && dia <= 6);
+  var temporada = mes === 12;
   if (q === "0" || (!temporada && q !== "1")) return;
 
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
